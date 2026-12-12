@@ -92,7 +92,7 @@ def main():
     if "published" in config:
         api_out["storage"]["published"] = config["published"]
 
-    api_reply = api_call(config["api_url"], "storage_update_config", api_out)
+    api_reply = api_call(config["api_url"], "storage_update_config", api_out, cert=config["api_client_cert"])
 
     authorized_keys_out = "# Automatically generated, please do not edit\n"
     authorized_keys_out += "# Local additions may be placed in %s.static\n" % config["authorized_keys_file"]

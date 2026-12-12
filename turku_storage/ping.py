@@ -128,7 +128,7 @@ class StoragePing:
             "storage": {"name": self.config["name"], "secret": self.config["secret"]},
             "machine": {"uuid": self.arg_uuid},
         }
-        api_reply = api_call(self.config["api_url"], "storage_ping_checkin", api_out)
+        api_reply = api_call(self.config["api_url"], "storage_ping_checkin", api_out, cert=self.config["api_client_cert"])
 
         machine = api_reply["machine"]
         scheduled_sources = machine["scheduled_sources"]
@@ -328,7 +328,7 @@ class StoragePing:
                     },
                 },
             }
-            api_reply = api_call(self.config["api_url"], "storage_ping_source_update", api_out)
+            api_reply = api_call(self.config["api_url"], "storage_ping_source_update", api_out, cert=self.config["api_client_cert"])
 
             self.logger.info("End: %s %s" % (machine["unit_name"], source_name))
 

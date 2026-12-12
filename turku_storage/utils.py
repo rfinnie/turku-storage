@@ -167,12 +167,12 @@ def safe_write(file, **kwargs):
 # SPDX-SnippetEnd
 
 
-def api_call(api_url, cmd, post_data, timeout=5):
+def api_call(api_url, cmd, post_data, timeout=5, cert=None):
     """Turku API call client"""
     url = urllib.parse.urljoin(api_url + "/", cmd)
     headers = {"Accept": "application/json"}
     logging.debug("API request: {} {}".format(url, json.dumps(post_data, sort_keys=True, indent=4)))
-    r = requests.post(url, json=post_data, headers=headers, timeout=timeout)
+    r = requests.post(url, json=post_data, headers=headers, timeout=timeout, cert=cert)
     r.raise_for_status()
     response_json = r.json()
     logging.debug("API response: {} {}".format(r.status_code, json.dumps(response_json, sort_keys=True, indent=4)))
@@ -267,6 +267,8 @@ def load_config(config_dir):
         config["authorized_keys_user"] = config["ssh_ping_user"]
     if "authorized_keys_command" not in config:
         config["authorized_keys_command"] = "turku-storage-ping"
+    if "api_client_cert" not in config:
+        config["api_client_cert"] = None
 
     if "timezone" not in config:
         config["timezone"] = "UTC"
